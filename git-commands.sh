@@ -38,3 +38,29 @@ git add filename.txt
 #getting back from the staging area to the working directory
 git reset 
 git reset --hard
+
+
+###normal way to delete a file
+rm filename
+git add .
+== 
+git rm filename
+
+
+git rm -f filename
+git rm --cached filename
+git rm -r folder
+
+git log
+git log --oneline
+
+
+
+### level 3 
+git branch
+git branch -l
+git branch development
+git checkout development
+git switch development
+git checkout -b feature/ui
+
