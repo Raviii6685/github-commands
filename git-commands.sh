@@ -1,0 +1,40 @@
+####level 1 and roadmap 
+
+git add .
+git commit -m "message"
+git --version
+git init
+git status
+git add filename.txt
+git add .
+git commit -m "message that to be saved for the commit"
+git remote add origin repo_url
+git push -u origin main
+git pull origin main
+git branch feature/ui
+git checkout feature/ui
+git merge feature-ui 
+git stash
+git stash pop
+git rebase main
+git log
+git log --onleline
+git reset --soft HEAD~1
+git reset --hard HEAD~1
+
+
+
+####level 2
+
+#putting in the staging area
+git add .
+git add -A
+git add --all
+git add *
+git add *.txt
+git add filename.txt
+
+
+#getting back from the staging area to the working directory
+git reset 
+git reset --hard
