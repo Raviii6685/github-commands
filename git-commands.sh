@@ -102,3 +102,5 @@ git stash apply stash@{1}
 git stash drop
 
 git revert commitId
+
+git rebase main
