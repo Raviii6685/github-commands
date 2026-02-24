@@ -66,3 +66,11 @@ git checkout -b feature/ui
 
 ###level 4
 git merge <ahead_brnach_main>
+
+git checkout commitId
+git reset --hard commitId
+
+git reset --soft  HEAD~1
+git reset HEAD~1
+git reset --hard HEAD~1
+
