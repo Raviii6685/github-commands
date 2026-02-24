@@ -470,4 +470,4 @@ Agar tu chahe to main:
 * 📁 Ek mini project bana ke complete branching + merge dikha sakta hoon
 * 🎯 Interview questions bhi kara sakta hoon
 
-Bata bhai next kyu karene karein?
+Bata bhai nexkya hi krue karein?
