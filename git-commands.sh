@@ -98,3 +98,7 @@ git stash
 git stash pop
 git stash list 
 git stash apply
+git stash apply stash@{1}
+git stash drop
+
+git revert commitId
