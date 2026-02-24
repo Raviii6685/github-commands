@@ -74,3 +74,27 @@ git reset --soft  HEAD~1
 git reset HEAD~1
 git reset --hard HEAD~1
 
+
+
+####level 5
+git diff
+git diff commit1 commit2
+
+
+###level 6 pushing to the remote locatiuon
+git remote add origin REPO_URL
+git push -u origin main
+git push origin another_branch 
+git fetch
+git merge 
+== 
+git pull
+
+git restore file.txt
+git restore --staged file.txt
+
+###level 7
+git stash
+git stash pop
+git stash list 
+git stash apply

@@ -1015,3 +1015,460 @@ Agar tu chahe to next main:
 * 🏢 Real company workflow (Git Flow model) samjha du
 
 Bata bhai next level pe chalna hai? 😎
+
+
+Bhai 🔥 ab tu Git ke **real power zone** me aa gaya hai — branching, merge, conflict, push/pull, detached HEAD, diff, restore, stash…
+
+Main ab is pure section ko **zero se advanced level tak**, bilkul structured tareeke se samjhaunga. End me ek **complete real-world practical workflow** bhi dunga.
+
+Dhyaan se padh — yeh Git mastery ka core hai 💪
+
+---
+
+# 🧠 PART 1 — Branch Switch Karne Par Files Kyu Change Ho Jaati Hain?
+
+Git har branch ka alag snapshot store karta hai.
+
+Jab tu branch switch karta hai:
+
+```
+git checkout development
+```
+
+Git:
+
+* Working directory clean karta hai
+* Sirf us branch ke commits ke hisaab se files dikhata hai
+
+👉 Isliye:
+
+* development me jo file thi
+* main me wapas aate hi gayab ho jaati hai
+
+⚠ Important:
+Change tabhi permanent hota hai jab commit hota hai.
+
+---
+
+# 🔀 PART 2 — Branch Merge Deep Understanding
+
+## Scenario
+
+* main branch me change hua
+* development branch me bhi change hua
+
+Ab dono alag history rakhte hain.
+
+---
+
+## 🔹 Step 1: Main ko Development me merge karna
+
+```
+git checkout development
+git merge main
+```
+
+👉 Ab development branch updated ho gaya.
+
+---
+
+## 🔹 Step 2: Development ko Main me merge karna
+
+```
+git checkout main
+git merge development
+```
+
+👉 Ab dono same ho gaye.
+
+---
+
+# ⚔ PART 3 — Merge Conflict (Most Important)
+
+## Conflict kab hota hai?
+
+Same file ki same line dono branches me different change ho.
+
+Example:
+
+main me:
+
+```
+Hello 4
+```
+
+development me:
+
+```
+Hello 444
+```
+
+Merge karte waqt Git confused ho jaata hai.
+
+---
+
+## Conflict ka error
+
+```
+Automatic merge failed
+Fix conflicts and then commit the result
+```
+
+---
+
+## File ke andar markers milenge:
+
+```
+<<<<<<< HEAD
+Hello 444
+=======
+Hello 44
+>>>>>>> staging
+```
+
+Meaning:
+
+* Upper = current branch
+* Lower = merging branch
+
+---
+
+## Resolve kaise karein?
+
+1. Decide kaunsa rakhna hai
+2. Markers delete karo
+3. File save karo
+4. Stage karo
+
+```
+git add .
+git commit -m "Resolved merge conflict"
+```
+
+Ho gaya 🔥
+
+---
+
+# 🧠 PART 4 — Detached HEAD (Commit ID se Checkout)
+
+Normal:
+
+```
+git checkout main
+```
+
+Commit ID se:
+
+```
+git checkout abc123
+```
+
+Terminal bolega:
+
+```
+HEAD detached at abc123
+```
+
+Meaning:
+Tu branch me nahi hai, direct commit pe hai.
+
+⚠ Agar yahan commit karega to new branch create karna padega.
+
+Wapas jaana:
+
+```
+git checkout main
+```
+
+---
+
+# 🔎 PART 5 — git diff (Compare Versions)
+
+## Current vs Previous
+
+```
+git diff
+```
+
+## Two commits compare
+
+```
+git diff commit1 commit2
+```
+
+Green = Added
+Red = Deleted
+
+Order matter karta hai.
+
+---
+
+# 🌍 PART 6 — Remote Concepts
+
+Platform example:
+GitHub
+
+---
+
+# ⬆ git push
+
+Local → Remote
+
+```
+git push origin main
+```
+
+---
+
+# ⬇ git fetch
+
+Remote → Local memory
+
+```
+git fetch
+```
+
+Changes download hote hain
+Files update nahi hote
+
+---
+
+# 🔄 git pull
+
+Fetch + Merge
+
+```
+git pull
+```
+
+Equivalent to:
+
+```
+git fetch
+git merge
+```
+
+---
+
+# 🧠 PART 7 — git restore (Safe Undo)
+
+Agar tune file modify ki:
+
+```
+git restore file.txt
+```
+
+👉 Last commit state pe le aayega
+
+---
+
+## Staging se remove
+
+```
+git restore --staged file.txt
+```
+
+---
+
+# 🧳 PART 8 — git stash (Temporary Save)
+
+Situation:
+
+Kaam chal raha hai
+Branch switch karna hai
+Commit nahi karna
+
+Use:
+
+```
+git stash
+```
+
+Later:
+
+```
+git stash pop
+```
+
+Advanced:
+
+```
+git stash list
+git stash apply
+```
+
+---
+
+# 🏆 COMPLETE REAL-WORLD PRACTICAL WORKFLOW
+
+Ab ek real company-level workflow karte hain.
+
+---
+
+# 🎯 SCENARIO
+
+Tu ek Web App bana raha hai.
+
+Branches:
+
+* main (production)
+* development (testing)
+* feature-login
+
+---
+
+# STEP 1 — Project Setup
+
+```
+mkdir webapp
+cd webapp
+git init
+```
+
+Create file:
+
+```
+touch index.html
+```
+
+Commit:
+
+```
+git add .
+git commit -m "Initial commit"
+```
+
+---
+
+# STEP 2 — Development Branch
+
+```
+git checkout -b development
+```
+
+Add file:
+
+```
+touch about.html
+```
+
+Commit:
+
+```
+git add .
+git commit -m "Added about page"
+```
+
+---
+
+# STEP 3 — Feature Branch
+
+```
+git checkout -b feature-login
+```
+
+Create:
+
+```
+touch login.html
+```
+
+Commit:
+
+```
+git add .
+git commit -m "Login feature added"
+```
+
+---
+
+# STEP 4 — Merge Feature into Development
+
+```
+git checkout development
+git merge feature-login
+```
+
+---
+
+# STEP 5 — Merge Development into Main
+
+```
+git checkout main
+git merge development
+```
+
+---
+
+# STEP 6 — Push to GitHub
+
+```
+git remote add origin REPO_URL
+git push -u origin main
+git push origin development
+git push origin feature-login
+```
+
+---
+
+# STEP 7 — Remote Change Simulation
+
+GitHub pe file change karo
+
+Local me:
+
+```
+git pull
+```
+
+---
+
+# STEP 8 — Conflict Simulation
+
+1. main me same line change karo
+2. development me same line change karo
+3. merge karo
+4. resolve manually
+5. commit karo
+
+---
+
+# 💎 FINAL SUMMARY
+
+Tu ab jaanta hai:
+
+✅ Branch switching
+✅ Merge
+✅ Conflict resolution
+✅ Detached HEAD
+✅ Diff
+✅ Push
+✅ Fetch
+✅ Pull
+✅ Restore
+✅ Stash
+✅ Full team workflow
+
+---
+
+# 🎓 Git Mastery Level
+
+Agar tu ye sab practice kar le:
+
+Tu:
+
+* Internship level ready
+* Real company workflow ready
+* Interview me confident
+* Production safe
+
+---
+
+Agar tu bole to next level pe:
+
+* 🔥 Git rebase deep dive
+* 🚀 Professional Git Flow model
+* 🧠 25 Most Asked Git Interview Questions
+* 🏢 Real Company Case Study
+
+Bata bhai ab kaunsa level unlock karein? 😎
